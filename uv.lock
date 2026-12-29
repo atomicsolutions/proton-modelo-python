@@ -545,7 +545,7 @@ requires-dist = [
     { name = "openpyxl", specifier = ">=3.1.5" },
     { name = "pillow", marker = "sys_platform == 'win32'", specifier = ">=12.3.0" },
     { name = "playwright", specifier = ">=1.64.1" },
-    { name = "protoncloud-sdk", specifier = ">=5.7.3" },
+    { name = "protoncloud-sdk", specifier = ">=5.11.0" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "pywin32", marker = "sys_platform == 'win32'", specifier = ">=312" },
@@ -555,14 +555,14 @@ requires-dist = [
 
 [[package]]
 name = "protoncloud-sdk"
-version = "5.7.3"
+version = "5.11.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "requests" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/bd/09/495617e6a36374ec2d6309567e2997deb337653abe3016f7b16ee58be207/protoncloud_sdk-5.7.3.tar.gz", hash = "sha256:f89824c19c8d2f8ec582faa878f7d6739165cb5998a47557331bfb39cee1d8c9", size = 64167, upload_time = "2026-11-08T13:17:18.699Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/74/25/fc07661747d5642a9067a8a9d9e4e9ccfd3aa1ae4b4d27549db8bd2d397c/protoncloud_sdk-5.11.0.tar.gz", hash = "sha256:53935e867ada8e7c7e9c85d0e4c5eaa2b094c9e5aa51e8b43fdc7981a4f1751e", size = 143790, upload_time = "2026-12-29T16:57:58.856Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/67/53/ee5d99a56e52f0a09add62c356146fa7e84b735a123c1602e7ae3f089087/protoncloud_sdk-5.7.3-py3-none-any.whl", hash = "sha256:f0f56871093852ff291aa5b6f25167fc9c36dcc395d500372187e9c9bd7af7bb", size = 47483, upload_time = "2026-11-08T13:17:17.405Z" },
+    { url = "https://files.pythonhosted.org/packages/db/b5/458a1acc3615b781b376a70abaae35583f3c25345e2af001f05c978953e6/protoncloud_sdk-5.11.0-py3-none-any.whl", hash = "sha256:4ed0864245144b45dc80d610e294c1e26213ea1e822f7e8be288add835252f85", size = 93234, upload_time = "2026-12-29T16:57:57.186Z" },
 ]
 
 [[package]]
