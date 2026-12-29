@@ -6,7 +6,8 @@ existe é falha de negócio: não adianta tentar de novo. Qualquer outro erro é
 aplicação, e o Proton devolve o item para uma nova tentativa. Nos dois casos o robô segue
 para o próximo. Vários robôs podem rodar juntos: cada pedido vai para um só.
 
-A coluna `simular` existe para validar a fila:
+A coluna `simular` existe para validar a fila, e só vale com `in_simular_falhas` = `sim`. Sem
+isso, o robô a ignora:
 - `erro`: a primeira tentativa falha, e a segunda passa;
 - `queda`: na primeira tentativa, o robô cai no meio do item, que volta para a fila;
 - `queda_apos_confirmar`: o robô cai depois da etapa que não pode ser repetida, e o item
@@ -30,13 +31,13 @@ log = logging.getLogger(__name__)
 def executar(parametros: dict) -> dict:
     fila = get_proton_queue(id=int(parametros["in_id_da_fila"]))
     pausa = float(parametros.get("in_pausa_ms") or 0) / 1000
+    simula = (parametros.get("in_simular_falhas") or "").strip().lower() == "sim"
     tratados = []
 
     for item in fila.items():
         with item:
-            log.info("Pedido %s, tentativa %d: CEP %s, documento %s",
-                     item.reference, item.attempt, item["cep"], item["documento"])
-            simular = item.get("simular") or ""
+            log.info("Pedido %s, tentativa %d", item.reference, item.attempt)
+            simular = (item.get("simular") or "") if simula else ""
             time.sleep(pausa)
 
             if simular == "erro" and item.attempt == 1:

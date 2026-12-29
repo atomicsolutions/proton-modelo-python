@@ -8,6 +8,7 @@ ConferirEnderecosDaFila, na mesma automação ou em outra, com um robô ou com v
 
 import csv
 import logging
+from pathlib import Path, PureWindowsPath
 
 from proton import get_proton_queue
 
@@ -18,7 +19,7 @@ log = logging.getLogger(__name__)
 
 def executar(parametros: dict) -> dict:
     fila = get_proton_queue(id=int(parametros["in_id_da_fila"]))
-    caminho = config.PASTA_DE_CENARIOS / "tabelas" / (parametros.get("in_arquivo_de_pedidos") or "pedidos.csv")
+    caminho = _arquivo_de_pedidos(parametros.get("in_arquivo_de_pedidos") or "pedidos.csv")
 
     with caminho.open(encoding="utf-8", newline="") as arquivo:
         pedidos = list(csv.DictReader(arquivo))
@@ -39,3 +40,11 @@ def executar(parametros: dict) -> dict:
     log.info("%d pedidos lidos: %d entraram na fila e %d já estavam nela", len(pedidos), resultado.created, ja_estavam)
 
     return {"out_incluidos": str(resultado.created), "out_ja_estavam": str(ja_estavam)}
+
+
+def _arquivo_de_pedidos(nome: str) -> Path:
+    """O .csv de `cenarios/tabelas`. Só o nome do arquivo: caminho de outra pasta é recusado."""
+    if PureWindowsPath(nome).name != nome or not nome.lower().endswith(".csv"):
+        raise ValueError(f'"{nome}" não serve: informe só o nome de um .csv da pasta cenarios/tabelas')
+
+    return config.PASTA_DE_CENARIOS / "tabelas" / nome
