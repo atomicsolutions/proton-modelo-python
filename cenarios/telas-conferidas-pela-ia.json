@@ -1,0 +1,15 @@
+{
+  "descricao": "Telas conferidas pela IA: o print da tela de login e o aviso de senha obrigatória. Fora do Proton, as verificações não acontecem (a SDK avisa no console).",
+  "passos": [
+    {
+      "componente": "ConferirTelaDeLogin",
+      "parametros": {}
+    },
+    {
+      "componente": "ConferirLoginSemSenha",
+      "parametros": {
+        "in_usuario": "standard_user"
+      }
+    }
+  ]
+}

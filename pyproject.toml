@@ -22,10 +22,11 @@ dependencies = [
     # A 13 do pillow pede Python 3.11: no 3.10, o lock fica na 12.3.
     "pillow>=12.3.0; sys_platform == 'win32'",
     "pywin32>=312; sys_platform == 'win32'",
-    # A SDK do Proton: o tests/test_proton_script.py e a tabela de dados (o componente
-    # AdicionarProdutosDaTabela). Sem o Proton, apague esta linha, aquele arquivo e o
-    # componente com o cenário dele: o resto do projeto não muda.
-    "protoncloud-sdk>=5.7.3",
+    # A SDK do Proton: o tests/test_proton_script.py, a tabela de dados (o componente
+    # AdicionarProdutosDaTabela) e a Verificação por IA (ConferirTelaDeLogin e
+    # ConferirLoginSemSenha). Sem o Proton, apague esta linha, aquele arquivo e esses
+    # componentes com os cenários deles: o resto do projeto não muda.
+    "protoncloud-sdk>=5.11.0",
 ]
 
 [tool.uv]

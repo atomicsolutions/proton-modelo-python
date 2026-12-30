@@ -30,9 +30,9 @@ O mesmo código roda de três jeitos:
   de um dataset e guarda log, evidências, saídas e resultado de cada execução.
 
 O Proton é opcional. Só um arquivo do projeto conhece o Proton:
-`tests/test_proton_script.py` (e o exemplo da [tabela de dados](#tabela-de-dados), que é um
-recurso do Proton). Apague esse arquivo, o exemplo da tabela e a dependência
-`protoncloud-sdk`, e o resto continua igual. A automação é sua, com ou sem a ferramenta.
+`tests/test_proton_script.py` (e os exemplos da [tabela de dados](#tabela-de-dados) e da
+[Verificação por IA](#verificação-por-ia), que são recursos do Proton). Apague esse arquivo,
+esses exemplos e a dependência `protoncloud-sdk`, e o resto continua igual. A automação é sua, com ou sem a ferramenta.
 
 ## Rodar localmente
 
@@ -268,6 +268,28 @@ No Proton, crie no dataset a aba `produtos` com as colunas `produto`, `status`, 
 `mensagem` (ou importe `cenarios/tabelas/produtos.xlsx`) e os passos `FazerLogin`,
 `AdicionarProdutosDaTabela` e `FinalizarCompra`, com `in_preco_esperado` na saída
 `out_total_dos_itens`. O resultado aparece na tabela da execução, na tela dela.
+
+## Verificação por IA
+
+No Proton, a IA confere um print, um arquivo de texto ou um texto capturado no passo contra
+critérios escritos pelo time, e grava o veredito no passo, critério a critério, com a
+justificativa. O código manda o conteúdo; **os critérios ficam no dataset**, na aba
+"Verificação por IA", e podem citar os valores do passo (`{{usuario}}`).
+
+```python
+from proton.proton_ai import ai_require
+
+tela = web.print_da_tela("tela-de-login")
+ai_require("Tela de login", files=[tela])  # reprova o passo se algum critério não passar
+```
+
+Os exemplos são `ConferirTelaDeLogin` e `ConferirLoginSemSenha`, no cenário
+`telas-conferidas-pela-ia`. Fora do Proton, nada é verificado: a SDK avisa no console e o
+passo segue, então o cenário roda igual pelo pytest.
+
+No Proton, declare no componente a verificação do tipo conteúdo com o mesmo nome do código
+("Tela de login", "Aviso de senha obrigatória") e preencha os critérios em cada dataset.
+Cada verificação usa créditos de IA da organização.
 
 ## Mobile
 
